@@ -1,0 +1,88 @@
+Tardo unos 30 minutos la instalación de anaconda esta es una distribución de Python (y R) orientada a la ciencia de datos, el aprendizaje automático (machine learning), la inteligencia artificial y la computación científica.
+
+ocupe el script convertir.py, porque label studio solamente me permitia exportar en formato json.
+
+Entro mediante:
+label-studio start
+
+
+Lo activo de vuelta (Esto sirve para?)
+conda activate yolo-env1
+
+
+Descargo el script:
+
+(yolo-env1) C:\Users\edwin\Documents\GitHub\IA-Imagenes_Unicornios_Magicos\my_model>curl -o yolo_detect.py https://www.ejtech.io/code/yolo_detect.py
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100   9685 100   9685   0      0  34159      0                              0
+
+Lo inicio:
+
+me muevo a mi carpeta:
+cd C:\Users\edwin\Documents\GitHub\IA-Imagenes_Unicornios_Magicos\my_model
+
+(yolo-env1) C:\Users\edwin\Documents\GitHub\IA-Imagenes_Unicornios_Magicos\my_model>python yolo_detect.py --model my_model.pt --source usb1 --resolution 1280x720
+
+
+
+
+----
+
+
+Fase 1: Reunir imágenes
+Define qué objetos quieres detectar.
+Reúne de 100 a 200 imágenes como punto de partida. Deben tener variedad de fondos, perspectivas e iluminación, parecidas a las de la aplicación real.
+Toma las fotos tú mismo (teléfono, cámara web) o usa fuentes con imágenes ya etiquetadas: Roboflow Universe, Kaggle u Open Images V7.
+Guarda todo en una sola carpeta, por ejemplo Documentos/YOLO/candy-images.
+Fase 2: Preparar el entorno e instalar Label Studio
+Descarga e instala Anaconda (anaconda.com/download) con las opciones predeterminadas.
+Abre Anaconda Prompt.
+Crea el entorno: conda create --name yolo-env1 python=3.12
+Actívalo: conda activate yolo-env1
+Instala Label Studio: pip install label-studio
+Inícialo: label-studio start
+Fase 3: Etiquetar las imágenes
+Crea una cuenta local (puede ser con datos ficticios, todo queda en tu PC).
+Create Project, ponle nombre y ve a Data Import.
+Importa las imágenes arrastrándolas (máximo 100 por tanda).
+En Labeling Setup elige Object Detection, borra las etiquetas de ejemplo (airplane, car) y agrega tus clases con Add.
+Guarda con Save.
+Abre cada imagen, dibuja cuadros ajustados alrededor de cada objeto con su clase correcta (puedes usar atajos de teclado) y pulsa Submit.
+Al terminar, haz clic en Export, elige el formato YOLO y descarga el zip.
+Mueve el zip a la carpeta YOLO y renómbralo a data.zip. Contiene las carpetas images y labels y el archivo classes.txt.
+Fase 4: Entrenar en Google Colab
+Abre el cuaderno de Colab (enlace en la descripción del video).
+Runtime → Change Runtime Type y elige GPU T4. Guarda y pulsa Connect.
+Ejecuta !nvidia-smi para verificar que haya una GPU disponible.
+Sube data.zip a la barra lateral (también puedes usar Google Drive, que es más rápido).
+Descomprime el conjunto de datos con el bloque de código correspondiente.
+Ejecuta el script que divide los datos en 90 % train y 10 % validation.
+Instala Ultralytics con pip install.
+Genera el archivo de configuración data.yaml y revisa que sea correcto.
+Elige los parámetros de entrenamiento:
+Parámetro	Recomendación
+Modelo	YOLO11s como punto de partida (YOLO11 es el más reciente, YOLOv8 y YOLOv5 son más maduros y compatibles)
+Épocas	60 si tienes menos de 200 imágenes, 40 si tienes más
+Resolución	640x640 por defecto, 480x480 si necesitas más velocidad o tus imágenes son de baja resolución
+Ejecuta el entrenamiento y monitorea mAP, precisión y recall. El mAP debería aumentar y estabilizarse. Ten en cuenta que Colab se desconecta tras unas 5 horas.
+Revisa los resultados. Los mejores pesos quedan en runs/detect/train/weights/best.pt y las gráficas en results.png.
+Prueba el modelo con las imágenes de validación y revisa las primeras 10 predicciones.
+Si no es preciso: revisa errores de etiquetado, aumenta las épocas o usa un modelo más grande.
+Ejecuta el bloque que renombra el modelo a my_model.pt, lo comprime en my_model.zip y descárgalo desde la barra lateral.
+Fase 5: Desplegar el modelo en tu PC
+Mueve my_model.zip a la carpeta YOLO y extráelo.
+En Anaconda Prompt (detén Label Studio con CTRL+C si sigue corriendo), reactiva el entorno: conda activate yolo-env1
+Entra a la carpeta del modelo: cd <ruta a my_model>
+Instala Ultralytics: pip install ultralytics
+(Opcional, con GPU NVIDIA) Instala PyTorch con soporte CUDA desde pytorch.org/get-started-locally, agregando --upgrade al comando.
+Descarga el script: curl -o yolo_detect.py https://www.ejtech.io/yolo_detect.py
+Ejecútalo según la fuente:
+Fuente	Comando
+Cámara USB	python yolo_detect.py --model my_model.pt --source usb0 --resolution 1280x720
+Video	python yolo_detect.py --model my_model.pt --source test1.mov
+Imagen o carpeta	python yolo_detect.py --model my_model.pt --source <ruta>
+Presiona Q para salir del programa.
+Fase 6: Siguientes pasos
+Extiende la aplicación más allá de dibujar cuadros: por ejemplo, contar objetos o calcular información adicional (como el contador de calorías de dulces del autor).
+Consulta el README del repositorio Train-YOLO-Models en GitHub para ver todas las opciones de yolo_detect.py.
