@@ -7,3 +7,6 @@ runs/
 # Salidas de yolo_detect.py
 capture.png
 demo1.avi
+
+# Ajustes locales de la app web
+app/config.json

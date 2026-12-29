@@ -2,7 +2,7 @@
 
 [← Volver al README](../README.md)
 
-Cómo se construyó el proyecto, de las fotos al modelo funcionando. Para usar el modelo ya entrenado basta con el [uso rápido](../README.md#uso-rápido).
+Cómo se construyó el proyecto, de las fotos al modelo funcionando. Para usar el modelo ya entrenado basta con las [instrucciones del README](../README.md#command-line-detector).
 
 El proyecto se hizo en Windows con Anaconda Prompt.
 
@@ -112,7 +112,7 @@ Se usó el cuaderno `Train_YOLO_Models.ipynb` del repositorio [Train-and-Deploy-
    python yolo_detect.py --model my_model.pt --source usb1 --resolution 1280x720
    ```
 
-Los demás comandos y las teclas disponibles están en el [README](../README.md#uso-rápido).
+Los demás comandos y las teclas disponibles están en el [README](../README.md#command-line-detector).
 
 ---
 

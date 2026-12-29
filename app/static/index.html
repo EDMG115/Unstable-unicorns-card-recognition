@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unstable Unicorns en vivo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Unstable Unicorns en vivo</h1>
+  <span id="status" role="status">Conectando…</span>
+  <div class="actions">
+    <button id="start" class="primary">Iniciar cámara</button>
+    <label class="button">Probar con una foto<input id="file" type="file" accept="image/*"></label>
+    <button id="reset">Nueva partida</button>
+  </div>
+</header>
+
+<section id="scores" aria-label="Marcador"></section>
+
+<main>
+  <section>
+    <h2>Tablero</h2>
+    <canvas id="board" width="990" height="660"></canvas>
+    <p class="hint">Si una carta tiene el tipo equivocado, haz clic en ella para corregirla. La app ajusta ese color a tu cámara.</p>
+  </section>
+  <aside>
+    <h2>Historial</h2>
+    <ol id="log"></ol>
+  </aside>
+</main>
+
+<details id="setup" open>
+  <summary>Ajustes de cámara y tablero</summary>
+  <div class="setup">
+    <div>
+      <p class="hint">Arrastra los puntos a las esquinas del tablero: 1 arriba a la izquierda y luego en el sentido del reloj.</p>
+      <canvas id="camera" width="640" height="360"></canvas>
+    </div>
+    <div class="fields">
+      <label>Cámara <select id="device"></select></label>
+      <label class="check"><input id="flip" type="checkbox"> La imagen está en espejo (el texto se ve al revés)</label>
+      <button id="rotate">Girar tablero 180° (intercambia los lados A y B)</button>
+      <label>Ancho del tablero (cm) <input id="bw" type="number" min="15" max="200" step="0.5"></label>
+      <label>Alto del tablero (cm) <input id="bh" type="number" min="15" max="200" step="0.5"></label>
+      <label>Límite entre el Jugador A y el centro <input id="d1" type="range" min="0.1" max="0.5" step="0.01"></label>
+      <label>Límite entre el centro y el Jugador B <input id="d2" type="range" min="0.5" max="0.9" step="0.01"></label>
+      <label>Unicornios para ganar <input id="goal" type="number" min="1" max="20"></label>
+      <button id="colors">Restablecer colores</button>
+    </div>
+  </div>
+</details>
+
+<dialog id="fix">
+  <form method="dialog">
+    <h2>¿Qué carta es?</h2>
+    <div id="types"></div>
+    <button value="">Cancelar</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# App web (app/server.py)
+-r requirements.txt
+fastapi
+uvicorn[standard]
