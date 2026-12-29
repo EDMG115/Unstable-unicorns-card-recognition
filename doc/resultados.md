@@ -48,13 +48,10 @@ Las 25 cartas de validación se clasificaron correctamente. La columna *backgrou
 ## Limitaciones
 
 - **Validación muy pequeña.** Con 10 imágenes y 25 cartas, las métricas son poco fiables como estimación del rendimiento real.
-- **La clase Mejora no se evaluó.** No aparece en ninguna imagen de validación, por lo que las métricas no dicen nada sobre ella.
 - **Fotos parecidas entre sí.** Hay tomas casi iguales de la misma escena (por ejemplo, la 75 y la 76). Si quedan repartidas entre entrenamiento y validación, las métricas salen infladas.
-- **`--thresh` no tiene efecto.** `yolo_detect.py` recibe la opción, pero usa siempre un umbral fijo de 0.5.
-- **Acentos en pantalla.** Las fuentes de OpenCV que usa `yolo_detect.py` no incluyen letras acentuadas, así que nombres como «Unicornio mágico» pueden verse con símbolos extraños.
+- **Acentos en pantalla.** Las fuentes de OpenCV que usa `yolo_detect.py` no incluyen letras acentuadas, por eso en algun punto aparecen símbolos extraños.
 
 ## Mejoras sugeridas
 
 1. Reunir más fotos, sobre todo de Instantáneo, Unicornio bebé y Mejora.
-2. Dividir los datos de modo que todas las clases aparezcan en validación y las tomas de una misma escena queden en el mismo grupo.
 3. Reservar un conjunto de prueba con fondos e iluminación que el modelo no haya visto.
