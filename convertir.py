@@ -1,13 +1,28 @@
-import json, os, shutil
+"""Convierte el JSON exportado de Label Studio a un dataset en formato YOLO.
+
+Lee JSON_FILE, copia las imágenes anotadas desde MEDIA_DIR y genera en OUT_DIR
+las carpetas images/ y labels/, el archivo classes.txt y, al final, data.zip.
+
+Uso (desde la raíz del repositorio): python convertir.py
+"""
+
+import json
+import os
+import shutil
 
 # ---- CONFIGURACIÓN ----
 JSON_FILE = "etiquetado.json"
 MEDIA_DIR = r"C:\Users\edwin\AppData\Local\label-studio\label-studio\media"
 CLASSES = [
-    "Instantáneo", "Mejora", "Desventaja", "Magia",
-    "Unicornio mágico", "Unicornio básico", "Unicornio bebé",
+    "Instantáneo",
+    "Mejora",
+    "Desventaja",
+    "Magia",
+    "Unicornio mágico",
+    "Unicornio básico",
+    "Unicornio bebé",
 ]
-MODO = "deteccion"   # "deteccion" o "segmentacion"
+MODO = "deteccion"  # "deteccion" o "segmentacion"
 OUT_DIR = "data"
 # -----------------------
 
@@ -17,8 +32,11 @@ os.makedirs(os.path.join(OUT_DIR, "labels"), exist_ok=True)
 with open(JSON_FILE, encoding="utf-8") as f:
     tasks = json.load(f)
 
+
 def clamp(v):
+    """Limita v al rango [0, 1]."""
     return max(0.0, min(1.0, v))
+
 
 ok, sin_anot, no_encontradas = 0, 0, 0
 

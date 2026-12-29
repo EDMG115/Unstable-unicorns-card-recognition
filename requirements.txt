@@ -1,0 +1,7 @@
+# Detección (my_model/yolo_detect.py)
+ultralytics
+opencv-python
+numpy
+
+# Etiquetado (solo si vas a anotar imágenes nuevas)
+# label-studio
